@@ -1,19 +1,17 @@
 import React, { useState } from 'react';
 
-export default function Dictionary() {
-  // Initialize dictionary state with the required words
-  const [dictionaryWords] = useState([
+export default function XDictionary() {
+  const dictionary = [
     { word: "React", meaning: "A JavaScript library for building user interfaces." },
     { word: "Component", meaning: "A reusable building block in React." },
     { word: "State", meaning: "An object that stores data for a component." }
-  ]);
+  ];
 
   const [searchTerm, setSearchTerm] = useState('');
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState('');
 
-  // Handle search button click
   const handleSearch = () => {
-    const found = dictionaryWords.find(entry =>
+    const found = dictionary.find(entry =>
       entry.word.toLowerCase() === searchTerm.trim().toLowerCase()
     );
     setResult(found ? found.meaning : "Word not found in the dictionary.");
@@ -21,7 +19,8 @@ export default function Dictionary() {
 
   return (
     <div style={{ padding: '20px', fontFamily: 'Arial' }}>
-      {/* Search input field */}
+      <h1>Dictionary App</h1>
+
       <input
         type="text"
         value={searchTerm}
@@ -30,7 +29,6 @@ export default function Dictionary() {
         style={{ padding: '8px', fontSize: '16px', marginRight: '10px' }}
       />
 
-      {/* Search button */}
       <button
         onClick={handleSearch}
         style={{ padding: '8px 16px', fontSize: '16px' }}
@@ -38,16 +36,9 @@ export default function Dictionary() {
         Search
       </button>
 
-      {/* Result display */}
       <div style={{ marginTop: '20px' }}>
-        {result && result === "Word not found in the dictionary." ? (
-          <p>{result}</p>
-        ) : result ? (
-          <>
-            <h3>Definition:</h3>
-            <p>{result}</p>
-          </>
-        ) : null}
+        <h3>Definition:</h3>
+        {result ? <p>{result}</p> : <p></p>}
       </div>
     </div>
   );
